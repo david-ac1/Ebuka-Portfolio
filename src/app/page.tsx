@@ -1,6 +1,7 @@
 import { portfolio } from "@/data/portfolio";
 import { CaseStudy } from "@/components/CaseStudy";
 import { Hero } from "@/components/Hero";
+import { OffScreen } from "@/components/OffScreen";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 const section =
@@ -48,6 +49,8 @@ export default function Page() {
             ))}
           </ol>
         </section>
+
+        <OffScreen />
       </main>
 
       <footer className="flex flex-wrap items-center justify-between gap-4 border-t-2 border-rule py-8 text-sm">

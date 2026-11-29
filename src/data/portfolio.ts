@@ -32,6 +32,11 @@ export interface Role {
   highlights: string[];
 }
 
+export interface OffScreenPhoto {
+  src: string;
+  alt: string;
+}
+
 export interface Portfolio {
   name: string;
   role: string;
@@ -41,6 +46,7 @@ export interface Portfolio {
   links: { github: string; resume: string; email: string };
   caseStudies: CaseStudy[]; // keep to 3–4
   experience: Role[];
+  offScreen: OffScreenPhoto[];
 }
 
 export const portfolio: Portfolio = {
@@ -48,7 +54,18 @@ export const portfolio: Portfolio = {
   role: "Full-stack and AI systems engineer",
   summary:
     "I ship production software in Python, TypeScript and React, with a focus on real-time data pipelines, observability and constrained LLM workflows.",
-  coreStack: ["Python", "TypeScript", "React", "Next.js", "PostgreSQL", "OpenTelemetry", "Docker", "AWS"],
+  coreStack: [
+    "Python",
+    "TypeScript",
+    "Node.js",
+    "NestJS",
+    "React",
+    "Next.js",
+    "PostgreSQL",
+    "OpenTelemetry",
+    "Docker",
+    "AWS",
+  ],
   availability: {
     timezone: "UTC+2 (Kigali, Rwanda)",
     note: "Remote. Overlaps well with Europe and Africa working hours.",
@@ -189,6 +206,29 @@ export const portfolio: Portfolio = {
         "Designed low-latency transactional APIs for fintech products with strict schema validation.",
         "Streamlined deployments, reducing release friction and onboarding time by 25%.",
       ],
+    },
+  ],
+
+  offScreen: [
+    {
+      src: "/IMG_7384.jpg",
+      alt: "At a packed football stadium with friends.",
+    },
+    {
+      src: "/IMG_3615.jpg",
+      alt: "A laptop showing a code editor during a work session.",
+    },
+    {
+      src: "/IMG_4338.jpg",
+      alt: "A shared laptop work session at a cafe.",
+    },
+    {
+      src: "/IMG_5644 (1).jpg",
+      alt: "A sunny walkway beside a reflecting pool and garden pavilion.",
+    },
+    {
+      src: "/fce41c94-e4ca-4ed0-a7a6-36f60b51fcf4.jpg",
+      alt: "Floating on a calm green lake on a sunny day.",
     },
   ],
 };
