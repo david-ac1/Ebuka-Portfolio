@@ -3,7 +3,8 @@ import { CaseStudy } from "@/components/CaseStudy";
 import { Hero } from "@/components/Hero";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
-const section = "grid gap-8 border-t-2 border-rule py-16 lg:grid-cols-[14rem_1fr]";
+const section =
+  "grid gap-6 border-t-2 border-rule py-10 sm:py-12 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-10";
 
 export default function Page() {
   const { caseStudies, experience, name, links } = portfolio;
@@ -13,7 +14,7 @@ export default function Page() {
 
       <main>
         <section id="work" className={section} aria-labelledby="work-h">
-          <h2 id="work-h" className="text-3xl font-bold">Selected engineering work</h2>
+          <h2 id="work-h" className="text-2xl font-bold leading-tight">Selected engineering work</h2>
           <div>
             {caseStudies.map((s) => (
               <CaseStudy key={s.id} study={s} />
@@ -22,12 +23,12 @@ export default function Page() {
         </section>
 
         <section id="experience" className={section} aria-labelledby="exp-h">
-          <h2 id="exp-h" className="text-3xl font-bold">Experience</h2>
+          <h2 id="exp-h" className="text-2xl font-bold leading-tight">Experience</h2>
           <ol>
             {experience.map((r) => (
               <li
                 key={r.company}
-                className="grid gap-2 border-t border-hair py-6 first:border-t-0 first:pt-0 md:grid-cols-[11rem_1fr] md:gap-8"
+                className="grid gap-2 border-t border-hair py-5 first:border-t-0 first:pt-0 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-6"
               >
                 <p className="font-mono text-sm text-muted">
                   {r.start} to {r.end}
@@ -37,7 +38,7 @@ export default function Page() {
                   <p className="text-muted">
                     {r.title}, {r.location}
                   </p>
-                  <ul className="mt-3 list-disc space-y-1 pl-5 leading-relaxed">
+                  <ul className="mt-3 list-disc space-y-1 pl-5 leading-normal">
                     {r.highlights.map((h) => (
                       <li key={h}>{h}</li>
                     ))}
