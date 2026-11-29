@@ -11,12 +11,15 @@ export interface CaseStudyLinks {
 
 export interface CaseStudy {
   id: string;
+  featured?: boolean;
+  context?: string;
   title: string;
   summary: string;
+  highlights?: string[];
   problem: string;
   architecture: string;
   stack: string[];
-  tradeoff: string;
+  tradeoff?: string;
   links: CaseStudyLinks;
 }
 
@@ -58,50 +61,83 @@ export const portfolio: Portfolio = {
 
   caseStudies: [
     {
-      id: "sans-capote",
-      title: "Sans Capote",
-      summary: "Voice-first healthcare navigation for youth. Google AI Partner Catalyst shortlist.",
-      problem:
-        "Young people face stigma and access barriers when looking for sexual-health information, and often use unstable mobile connections.",
-      architecture:
-        "Streaming audio pipeline in Python feeds an LLM restricted to deterministic tool calls and structured outputs. The client uses reactive state that survives dropped connections.",
-      stack: ["Python", "Asyncio", "Structured outputs", "Tool calling", "TypeScript", "React"],
-      tradeoff:
-        "Restricting the model to a fixed set of tools and schemas limits open-ended conversation, but makes every answer predictable and checkable in a health setting. // EDIT: add your own reasoning",
-      links: {
-        // demo: "https://...",
-        // docs: "https://.../docs",
-        github: "https://github.com/david-ac1",
-      },
-    },
-    {
       id: "venue-ingestion",
+      featured: true,
+      context: "Venue Manager A/S | Software Engineer, Systems & Integration | Denmark (Remote)",
       title: "Unified venue data pipeline",
-      summary: "Real-time ingestion across four operational systems at Venue Manager A/S.",
+      summary:
+        "A shared real-time platform for consistent operational data during live events.",
+      highlights: [
+        "Unified POS, ticketing, access control, and web/mobile data.",
+        "Cut latency during live-event spikes with composite indexes and smaller payloads.",
+      ],
       problem:
         "POS, ticketing, access control and web/mobile clients each reported their own version of the truth, and data drifted under peak event load.",
       architecture:
         "One ingestion layer normalises all four streams into a single real-time platform. PostgreSQL queries use composite indexes, and transport payloads were slimmed down.",
       stack: ["Python", "PostgreSQL", "REST", "React", "Docker"],
       tradeoff:
-        "One shared schema means each source gives up some native detail, in return for consistent data and lower latency during spikes. // EDIT: confirm against what you actually shipped",
+        "A shared schema gives up some source-specific detail in return for consistent data and lower latency during event spikes.",
       links: {
         // Employer work: add a write-up link if you can share one.
       },
     },
     {
-      id: "otel-tracing",
-      title: "Distributed tracing rollout",
-      summary: "Standardised OpenTelemetry across core services at MSME Labs.",
+      id: "sans-capote",
+      title: "Sans Capote",
+      summary:
+        "An anonymous, voice-first sexual-health guide for African contexts, built for the ElevenLabs Challenge.",
+      highlights: [
+        "Voice assessment provides personalized PEP/PrEP guidance in under five minutes.",
+        "Discover 40+ verified services across six African countries and share details by SMS.",
+        "Phrase caching reduces text-to-speech API usage by 70%.",
+      ],
       problem:
-        "Regressions across services were slow to detect because traces and metrics were inconsistent between codebases.",
+        "Stigma, privacy concerns, low literacy, and unreliable internet can keep young people from sexual-health information and timely care.",
       architecture:
-        "Shared OpenTelemetry conventions for traces and metrics across services, plus refactored async Python endpoints to cut memory overhead. Reported 15% shorter regression detection.",
-      stack: ["Python", "FastAPI", "OpenTelemetry", "Docker", "CI/CD"],
+        "A Next.js app combines Gemini conversations, ElevenLabs text-to-speech, and browser speech recognition. Mapbox and Google Places support clinic discovery; Supabase stores anonymous community ratings; Africa's Talking sends SMS. Cached speech, retries, and text fallback support resilient access.",
+      stack: [
+        "Next.js",
+        "TypeScript",
+        "Gemini",
+        "ElevenLabs",
+        "Supabase",
+        "Mapbox",
+        "Africa's Talking",
+      ],
       tradeoff:
-        "Shared conventions cost every team some up-front migration work, and pay back as one common way to read any service's behaviour. // EDIT: add specifics",
+        "Voice interaction improves privacy and accessibility, but relies on external AI and speech services; caching, retries, and text fallback help keep guidance available when those services fail.",
       links: {
-        // docs: "https://.../docs",
+        demo: "https://sans-capote.vercel.app",
+        github: "https://github.com/david-ac1/Sans-Capote",
+      },
+    },
+    {
+      id: "xeniapay",
+      title: "XeniaPay",
+      summary:
+        "A full-stack banking platform for connecting accounts, tracking transactions, and making payments across Africa.",
+      highlights: [
+        "Connect multiple bank accounts and view balances in one place with Plaid.",
+        "Review transactions and send transfers through Dwolla.",
+        "Authenticate users and manage financial data with Appwrite.",
+      ],
+      problem:
+        "Banking activity is split across institutions, making it harder to get a consolidated view of balances, spending, and transfers.",
+      architecture:
+        "A Next.js App Router application uses Appwrite for authentication, sessions, and data storage, Plaid for bank connections and transaction data, and Dwolla for transfers. TypeScript, React Hook Form, and Zod support validated user workflows.",
+      stack: [
+        "Next.js",
+        "TypeScript",
+        "Appwrite",
+        "Plaid",
+        "Dwolla",
+        "Tailwind CSS",
+        "React Hook Form",
+        "Zod",
+      ],
+      links: {
+        github: "https://github.com/david-ac1/XENIAPAY",
       },
     },
     {
@@ -113,8 +149,6 @@ export const portfolio: Portfolio = {
       architecture:
         "Localised health data tracking with tooling for monitoring antimicrobial resistance patterns.",
       stack: ["TypeScript", "React", "PostgreSQL"],
-      tradeoff:
-        "Local data collection trades some standardisation for relevance to the people using it. // EDIT: replace with the real trade-off",
       links: {
         // demo: "https://...",
         // github: "https://github.com/david-ac1/...",
