@@ -158,6 +158,35 @@ export const portfolio: Portfolio = {
       },
     },
     {
+      id: "heka",
+      title: "HEKA",
+      summary:
+        "A NestJS and Express API for hackathon events, backed by PostgreSQL with Prisma and Better Auth.",
+      highlights: [
+        "Session-authenticated hackathon API with ADMIN and PARTICIPANT roles.",
+        "PostgreSQL persistence through Prisma migrations and Better Auth sessions.",
+        "Optional Arcjet protection with a consistent { statusCode, message, data } response envelope.",
+      ],
+      problem:
+        "Hackathon events need a secure backend for managing events and participants, but write access and joining cannot be open to everyone.",
+      architecture:
+        "A NestJS and Express app exposes REST routes under /hackathon. Signed-in users can read events, creating, updating, and deleting require the ADMIN role, and joining requires PARTICIPANT. Better Auth manages sessions, Prisma and PostgreSQL handle persistence through migrations, and Arcjet adds optional protection.",
+      stack: [
+        "NestJS",
+        "Express",
+        "TypeScript",
+        "PostgreSQL",
+        "Prisma",
+        "Better Auth",
+        "Arcjet",
+      ],
+      tradeoff:
+        "Arcjet protection is optional and defaults to DRY_RUN, so operators can observe traffic before enforcing rules; without an Arcjet key, protection stays disabled.",
+      links: {
+        github: "https://github.com/david-ac1/HEKA",
+      },
+    },
+    {
       id: "biotik",
       title: "Biotik",
       summary: "Winner, SDG Design Challenge 2026. Health data and antimicrobial resistance tooling.",
