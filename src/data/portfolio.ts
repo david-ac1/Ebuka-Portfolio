@@ -91,7 +91,7 @@ export const portfolio: Portfolio = {
       problem:
         "POS, ticketing, access control and web/mobile clients each reported their own version of the truth, and data drifted under peak event load.",
       architecture:
-        "One ingestion layer normalises all four streams into a single real-time platform. PostgreSQL queries use composite indexes, and transport payloads were slimmed down.",
+        "One ingestion layer normalizes all four streams into a single real-time platform. PostgreSQL queries use composite indexes, and transport payloads were slimmed down.",
       stack: ["Python", "PostgreSQL", "REST", "React", "Docker"],
       tradeoff:
         "A shared schema gives up some source-specific detail in return for consistent data and lower latency during event spikes.",
@@ -107,12 +107,12 @@ export const portfolio: Portfolio = {
       highlights: [
         "Voice assessment provides personalized PEP/PrEP guidance in under five minutes.",
         "Discover 40+ verified services across six African countries and share details by SMS.",
-        "Phrase caching reduces text-to-speech API usage by 70%.",
+        "Phrase caching, retry backoff, and text fallback keep guidance usable when speech APIs or connections are unreliable.",
       ],
       problem:
         "Stigma, privacy concerns, low literacy, and unreliable internet can keep young people from sexual-health information and timely care.",
       architecture:
-        "A Next.js app combines Gemini conversations, ElevenLabs text-to-speech, and browser speech recognition. Mapbox and Google Places support clinic discovery; Supabase stores anonymous community ratings; Africa's Talking sends SMS. Cached speech, retries, and text fallback support resilient access.",
+        "A Next.js app combines Gemini conversations, ElevenLabs text-to-speech, and browser speech recognition. Mapbox and Google Places support clinic discovery; Supabase stores anonymous community ratings; Africa's Talking sends SMS. Phrase caching, retry backoff, and text fallback support access when connections are unreliable.",
       stack: [
         "Next.js",
         "TypeScript",
@@ -123,7 +123,7 @@ export const portfolio: Portfolio = {
         "Africa's Talking",
       ],
       tradeoff:
-        "Voice interaction improves privacy and accessibility, but relies on external AI and speech services; caching, retries, and text fallback help keep guidance available when those services fail.",
+        "Voice interaction improves privacy and accessibility, but relies on external AI and speech services; phrase caching, retry backoff, and text fallback help keep guidance available when services or connections are unreliable.",
       links: {
         demo: "https://sans-capote.vercel.app",
         github: "https://github.com/david-ac1/Sans-Capote",
@@ -133,7 +133,7 @@ export const portfolio: Portfolio = {
       id: "xeniapay",
       title: "XeniaPay",
       summary:
-        "A full-stack banking platform for connecting accounts, tracking transactions, and making payments across Africa.",
+        "A full-stack banking and transfer prototype using Plaid and Dwolla sandboxes to connect accounts, track transactions, and model transfers.",
       highlights: [
         "Connect multiple bank accounts and view balances in one place with Plaid.",
         "Review transactions and send transfers through Dwolla.",
@@ -193,8 +193,10 @@ export const portfolio: Portfolio = {
       problem:
         "Antimicrobial resistance data is scattered locally, which makes stewardship decisions slow and poorly informed.",
       architecture:
-        "Localised health data tracking with tooling for monitoring antimicrobial resistance patterns.",
+        "A React interface captures and reviews localized health records as structured PostgreSQL data, with TypeScript workflows supporting consistent collection of antimicrobial resistance indicators. The structure keeps local observations organized for tracking and comparison.",
       stack: ["TypeScript", "React", "PostgreSQL"],
+      tradeoff:
+        "Organizing collection around local context preserves the detail needed to track antimicrobial resistance patterns, while structured records keep observations consistent enough to compare.",
       links: {
         // demo: "https://...",
         // github: "https://github.com/david-ac1/...",
@@ -222,18 +224,18 @@ export const portfolio: Portfolio = {
       end: "Aug 2025",
       highlights: [
         "Maintained full-stack production code at 99.9% uptime.",
-        "Standardised OpenTelemetry tracing, cutting regression detection time by 15%.",
+        "Standardized OpenTelemetry distributed tracing across core services to trace slow requests and regressions without manual log digging.",
       ],
     },
     {
       company: "Weki Works Creative Labs",
-      title: "Software Engineer, API & Integration",
+      title: "Software Engineer (Intern, Jun - Aug 2022; Contract, Jun - Aug 2023)",
       location: "Abuja, Nigeria",
       start: "Jun 2022",
       end: "Aug 2023",
       highlights: [
         "Designed low-latency transactional APIs for fintech products with strict schema validation.",
-        "Streamlined deployments, reducing release friction and onboarding time by 25%.",
+        "Standardized cloud deployment scripts and setup workflows to remove manual release steps and speed up contributor onboarding.",
       ],
     },
   ],
