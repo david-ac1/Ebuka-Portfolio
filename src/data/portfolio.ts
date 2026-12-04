@@ -226,6 +226,7 @@ export const portfolio: Portfolio = {
       ],
       links: {
         demo: "/lendloop-demo.mp4",
+        github: "https://github.com/david-ac1/LendLoop",
       },
     },
   ],
