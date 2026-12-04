@@ -202,6 +202,32 @@ export const portfolio: Portfolio = {
         // github: "https://github.com/david-ac1/...",
       },
     },
+    {
+      id: "lendloop",
+      title: "LendLoop",
+      summary:
+        "A neighborhood tool-lending board for listing tools, requesting loans, and managing approvals and returns.",
+      highlights: [
+        "Manage date-bounded loan requests through approval and return.",
+        "Send signed request notifications and schedule overdue reminders with n8n.",
+      ],
+      problem:
+        "Neighbors need a straightforward way to share tools while keeping loan dates, approvals, and returns organized.",
+      architecture:
+        "A Next.js App Router application uses Clerk authentication and Convex queries, mutations, actions, and HTTP routes to manage application data and enforce access rules. n8n handles signed request notifications and scheduled overdue reminders.",
+      stack: [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Clerk",
+        "Convex",
+        "n8n",
+      ],
+      links: {
+        demo: "/lendloop-demo.mp4",
+      },
+    },
   ],
 
   experience: [
