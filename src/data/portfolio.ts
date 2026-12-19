@@ -43,7 +43,7 @@ export interface Portfolio {
   summary: string;
   coreStack: string[];
   availability: { timezone: string; note: string };
-  links: { github: string; resume: string; email: string };
+  links: { github: string; linkedin: string; resume: string; email: string };
   caseStudies: CaseStudy[]; // keep to 3–4
   experience: Role[];
   offScreen: OffScreenPhoto[];
@@ -72,6 +72,7 @@ export const portfolio: Portfolio = {
   },
   links: {
     github: "https://github.com/david-ac1",
+    linkedin: "https://www.linkedin.com/in/davidachibiri1/",
     resume: "/resume.pdf", // file lives in /public
     email: "davidachibiri8@gmail.com",
   },

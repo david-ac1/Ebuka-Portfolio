@@ -1,5 +1,6 @@
-import { Code, FileText, Mail } from "lucide-react";
+import { Code, FileText } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
+import { CopyEmailButton } from "./CopyEmailButton";
 import { Tag } from "./Tag";
 
 const btn =
@@ -39,14 +40,23 @@ export function Hero() {
             </a>
           </li>
           <li>
+            <a className={btn} href={links.linkedin} target="_blank" rel="noreferrer">
+              <span
+                className="flex size-4 items-center justify-center border border-current text-[10px] font-bold leading-none"
+                aria-hidden="true"
+              >
+                in
+              </span>
+              LinkedIn
+            </a>
+          </li>
+          <li>
             <a className={btn} href={links.resume} target="_blank" rel="noreferrer">
               <FileText className="size-4" aria-hidden /> Resume PDF
             </a>
           </li>
           <li>
-            <a className={btn} href={`mailto:${links.email}`}>
-              <Mail className="size-4" aria-hidden /> Email
-            </a>
+            <CopyEmailButton email={links.email} className={btn} />
           </li>
         </ul>
       </div>
